@@ -1,0 +1,1551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Brand Maker — Your Target Our Business. Premium digital marketing and branding agency."/>
+  <title>Brand Maker | Your Target Our Business</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=PT+Serif:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<style>
+/* ============================================
+   BRAND MAKER - style.css
+   ============================================ */
+
+/* ---------- CSS Variables ---------- */
+:root {
+  --purple-deep:   #4B007D;
+  --purple-mid:    #6A00B0;
+  --purple-light:  #8B1FCC;
+  --purple-dark:   #2D004D;
+  --orange:        #FF7A00;
+  --orange-light:  #FF9A3C;
+  --orange-glow:   rgba(255,122,0,0.35);
+  --white:         #FFFFFF;
+  --off-white:     #F8F4FF;
+  --light-grey:    #E8E0F0;
+  --text-muted:    #C4AEDE;
+  --card-bg:       rgba(255,255,255,0.06);
+  --glass-border:  rgba(255,255,255,0.12);
+  --shadow-lg:     0 20px 60px rgba(75,0,125,0.4);
+  --shadow-card:   0 8px 32px rgba(0,0,0,0.3);
+  --radius-lg:     20px;
+  --radius-md:     14px;
+  --radius-sm:     8px;
+  --transition:    0.35s cubic-bezier(0.4,0,0.2,1);
+  --font-heading:  'PT Serif', Georgia, serif;
+  --font-body:     'Poppins', sans-serif;
+}
+
+/* ---------- Reset & Base ---------- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; overflow-x: hidden; }
+body {
+  font-family: var(--font-body);
+  background: var(--purple-dark);
+  color: var(--white);
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+img { max-width: 100%; display: block; }
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+button, input, select, textarea { font-family: var(--font-body); }
+
+/* ---------- Scroll Progress Bar ---------- */
+#scroll-progress {
+  position: fixed; top: 0; left: 0; height: 3px;
+  background: linear-gradient(90deg, var(--orange), var(--purple-light));
+  width: 0%; z-index: 9999;
+  transition: width 0.1s linear;
+  box-shadow: 0 0 10px var(--orange);
+}
+
+/* ---------- Loading Screen ---------- */
+#loader {
+  position: fixed; inset: 0;
+  background: var(--purple-dark);
+  display: flex; align-items: center; justify-content: center;
+  flex-direction: column; z-index: 99999;
+  transition: opacity 0.6s ease, visibility 0.6s ease;
+}
+#loader.hide { opacity: 0; visibility: hidden; }
+.loader-logo { width: 100px; margin-bottom: 24px; animation: loaderPulse 1.2s ease infinite; }
+.loader-bar { width: 200px; height: 3px; background: rgba(255,255,255,0.1); border-radius: 99px; overflow: hidden; }
+.loader-fill { height: 100%; background: linear-gradient(90deg, var(--orange), var(--purple-light)); border-radius: 99px; animation: loaderFill 1.8s ease forwards; }
+@keyframes loaderPulse { 0%,100%{transform:scale(1);} 50%{transform:scale(1.08);} }
+@keyframes loaderFill { 0%{width:0%} 100%{width:100%} }
+
+/* ---------- Navbar ---------- */
+#navbar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  padding: 18px 5%;
+  display: flex; align-items: center; justify-content: space-between;
+  transition: background 0.4s ease, padding 0.4s ease, box-shadow 0.4s ease;
+}
+#navbar.scrolled {
+  background: rgba(20,0,40,0.96);
+  backdrop-filter: blur(20px);
+  padding: 12px 5%;
+  box-shadow: 0 4px 30px rgba(0,0,0,0.4);
+}
+.nav-brand { display: flex; align-items: center; gap: 12px; z-index: 1002; position: relative; }
+.nav-logo { width: 44px; height: 44px; object-fit: contain; }
+.nav-brand-text { display: flex; flex-direction: column; line-height: 1; }
+.nav-brand-name {
+  font-family: var(--font-heading);
+  font-size: 1.15rem; font-weight: 700;
+  background: linear-gradient(135deg, var(--orange), #FF3D00);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  letter-spacing: 0.05em;
+}
+.nav-brand-tagline { font-size: 0.55rem; color: var(--purple-light); letter-spacing: 0.15em; text-transform: uppercase; }
+.nav-menu { display: flex; align-items: center; gap: 32px; }
+.nav-menu a {
+  font-size: 0.82rem; font-weight: 500; letter-spacing: 0.04em;
+  color: var(--text-muted); transition: color var(--transition);
+  position: relative; text-transform: uppercase;
+}
+.nav-menu a::after {
+  content: ''; position: absolute; bottom: -4px; left: 0; right: 0; height: 2px;
+  background: var(--orange); transform: scaleX(0); transition: transform var(--transition);
+}
+.nav-menu a:hover, .nav-menu a.active { color: var(--white); }
+.nav-menu a:hover::after, .nav-menu a.active::after { transform: scaleX(1); }
+.nav-cta {
+  background: linear-gradient(135deg, var(--orange), #E65000);
+  color: var(--white); padding: 9px 22px; border-radius: 99px;
+  font-size: 0.82rem; font-weight: 600; transition: all var(--transition);
+  box-shadow: 0 4px 18px var(--orange-glow);
+  position: relative; z-index: 1002;
+}
+.nav-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 28px var(--orange-glow); }
+
+/* Hamburger */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  padding: 8px;
+  background: none;
+  border: none;
+  z-index: 1002;
+  position: relative;
+}
+.hamburger span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: var(--white);
+  border-radius: 2px;
+  transition: all 0.3s ease;
+  transform-origin: center;
+}
+.hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+.hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* ---------- Hero ---------- */
+#hero {
+  min-height: 100vh; position: relative;
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 20% 50%, #6A00B055 0%, transparent 60%),
+              radial-gradient(ellipse at 80% 30%, #FF7A0022 0%, transparent 55%),
+              linear-gradient(160deg, #1a0030 0%, #0d001a 50%, #1a0030 100%);
+}
+#particles-canvas { position: absolute; inset: 0; z-index: 0; }
+.hero-content {
+  position: relative; z-index: 2;
+  text-align: center; padding: 120px 5% 80px;
+  max-width: 900px; margin: 0 auto;
+}
+.hero-badge-row {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 12px;
+  margin-bottom: 36px;
+}
+.hero-badge {
+  display: flex; align-items: center; gap: 8px;
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.12);
+  backdrop-filter: blur(10px);
+  padding: 8px 18px; border-radius: 99px;
+  font-size: 0.75rem; font-weight: 500; color: var(--text-muted);
+  animation: badgePulse 3s ease infinite;
+}
+.hero-badge .badge-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--orange); box-shadow: 0 0 8px var(--orange); }
+@keyframes badgePulse { 0%,100%{box-shadow:0 0 0 rgba(255,122,0,0);} 50%{box-shadow:0 0 16px rgba(255,122,0,0.15);} }
+.hero-headline {
+  font-family: var(--font-heading);
+  font-size: clamp(2.8rem, 7vw, 5.5rem);
+  font-weight: 700; line-height: 1.1;
+  margin-bottom: 22px;
+  background: linear-gradient(135deg, #fff 30%, var(--orange) 70%, #FF3D00 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  opacity: 0; transform: translateY(40px);
+  animation: fadeUp 0.9s 0.3s ease forwards;
+}
+.hero-sub {
+  font-size: clamp(1rem, 2.5vw, 1.25rem);
+  color: var(--text-muted); max-width: 560px; margin: 0 auto 42px;
+  line-height: 1.7; font-weight: 300;
+  opacity: 0; transform: translateY(30px);
+  animation: fadeUp 0.9s 0.55s ease forwards;
+}
+.hero-btns {
+  display: flex; flex-wrap: wrap; gap: 16px; justify-content: center;
+  opacity: 0; transform: translateY(30px);
+  animation: fadeUp 0.9s 0.75s ease forwards;
+}
+.btn-primary {
+  background: linear-gradient(135deg, var(--orange), #E65000);
+  color: var(--white); padding: 15px 38px; border-radius: 99px;
+  font-weight: 600; font-size: 0.95rem;
+  box-shadow: 0 6px 24px var(--orange-glow);
+  transition: all var(--transition); border: none; cursor: pointer;
+  letter-spacing: 0.03em;
+}
+.btn-primary:hover { transform: translateY(-3px) scale(1.03); box-shadow: 0 12px 36px var(--orange-glow); }
+.btn-outline {
+  background: transparent; color: var(--white);
+  padding: 14px 36px; border-radius: 99px;
+  border: 1.5px solid rgba(255,255,255,0.25);
+  font-weight: 500; font-size: 0.95rem;
+  transition: all var(--transition); cursor: pointer;
+  backdrop-filter: blur(6px);
+}
+.btn-outline:hover { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.5); transform: translateY(-3px); }
+.hero-scroll-indicator {
+  position: absolute; bottom: 32px; left: 50%; transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  color: var(--text-muted); font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase;
+  animation: bounce 2s ease infinite;
+}
+.hero-scroll-indicator .scroll-line { width: 1px; height: 40px; background: linear-gradient(to bottom, transparent, var(--orange)); }
+@keyframes bounce { 0%,100%{transform:translateX(-50%) translateY(0);} 50%{transform:translateX(-50%) translateY(8px);} }
+
+/* Social Float Icons */
+.social-float {
+  position: fixed; right: 20px; top: 50%; transform: translateY(-50%);
+  display: flex; flex-direction: column; gap: 12px; z-index: 500;
+}
+.social-float a {
+  width: 40px; height: 40px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1rem; transition: all var(--transition);
+  backdrop-filter: blur(10px);
+}
+.social-float a.wa  { background: rgba(37,211,102,0.15); border: 1px solid rgba(37,211,102,0.3); color: #25D366; }
+.social-float a.ig  { background: rgba(225,48,108,0.15); border: 1px solid rgba(225,48,108,0.3); color: #E1306C; }
+.social-float a.fb  { background: rgba(66,103,178,0.15); border: 1px solid rgba(66,103,178,0.3); color: #4267B2; }
+.social-float a.li  { background: rgba(0,119,181,0.15); border: 1px solid rgba(0,119,181,0.3); color: #0077B5; }
+.social-float a:hover { transform: scale(1.2) translateX(-4px); box-shadow: 0 6px 20px rgba(0,0,0,0.3); }
+
+/* ---------- Section Shared ---------- */
+section { padding: 100px 5%; }
+.section-tag {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(255,122,0,0.12); border: 1px solid rgba(255,122,0,0.25);
+  color: var(--orange); font-size: 0.72rem; font-weight: 600;
+  padding: 6px 16px; border-radius: 99px; letter-spacing: 0.12em; text-transform: uppercase;
+  margin-bottom: 18px;
+}
+.section-title {
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 4.5vw, 3.2rem);
+  font-weight: 700; line-height: 1.2; margin-bottom: 18px;
+}
+.section-title span { color: var(--orange); }
+.section-desc { color: var(--text-muted); max-width: 580px; line-height: 1.8; font-size: 0.97rem; }
+.reveal { opacity: 0; transform: translateY(35px); transition: opacity 0.75s ease, transform 0.75s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal-left { opacity: 0; transform: translateX(-40px); transition: opacity 0.75s ease, transform 0.75s ease; }
+.reveal-left.visible { opacity: 1; transform: translateX(0); }
+.reveal-right { opacity: 0; transform: translateX(40px); transition: opacity 0.75s ease, transform 0.75s ease; }
+.reveal-right.visible { opacity: 1; transform: translateX(0); }
+
+/* ---------- About Section ---------- */
+#about { background: linear-gradient(180deg, #0d001a 0%, #160025 100%); }
+.about-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 70px; align-items: center;
+  max-width: 1200px; margin: 60px auto 0;
+}
+.about-visual { position: relative; }
+.about-img-frame {
+  border-radius: var(--radius-lg); overflow: hidden;
+  background: linear-gradient(135deg, var(--purple-mid), var(--purple-dark));
+  padding: 3px;
+  box-shadow: var(--shadow-lg);
+}
+.about-img-inner {
+  border-radius: calc(var(--radius-lg) - 3px); overflow: hidden;
+  background: linear-gradient(135deg, #1a0040, #300060);
+  display: flex; align-items: center; justify-content: center;
+  min-height: 380px;
+  position: relative;
+}
+.about-logo-display { width: 180px; opacity: 0.9; filter: drop-shadow(0 0 40px var(--orange-glow)); }
+.about-float-badge {
+  position: absolute; background: rgba(255,122,0,0.12);
+  border: 1px solid var(--orange-glow); backdrop-filter: blur(10px);
+  padding: 12px 18px; border-radius: var(--radius-md);
+  font-size: 0.8rem; font-weight: 600; color: var(--orange);
+}
+.about-float-badge.top-right { top: -18px; right: -18px; }
+.about-float-badge.bottom-left { bottom: -18px; left: -18px; color: var(--white); border-color: rgba(255,255,255,0.2); background: rgba(255,255,255,0.06); }
+.about-text { color: var(--text-muted); line-height: 1.9; margin-bottom: 36px; font-size: 0.97rem; }
+.counters-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+.counter-card {
+  background: var(--card-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md); padding: 22px 20px;
+  text-align: center; backdrop-filter: blur(10px);
+  transition: all var(--transition);
+}
+.counter-card:hover { border-color: var(--orange-glow); transform: translateY(-4px); box-shadow: 0 12px 30px rgba(255,122,0,0.12); }
+.counter-num { font-family: var(--font-heading); font-size: 2.4rem; font-weight: 700; color: var(--orange); line-height: 1; }
+.counter-label { font-size: 0.75rem; color: var(--text-muted); margin-top: 6px; text-transform: uppercase; letter-spacing: 0.08em; }
+
+/* ---------- Mission & Vision ---------- */
+#mission-vision { background: linear-gradient(160deg, #160025 0%, #1a0030 100%); }
+.mv-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 30px;
+  max-width: 1000px; margin: 60px auto 0;
+}
+.mv-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: var(--radius-lg); padding: 44px 36px;
+  backdrop-filter: blur(20px); position: relative; overflow: hidden;
+  transition: all var(--transition);
+}
+.mv-card::before {
+  content: ''; position: absolute; inset: 0;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, rgba(255,122,0,0.06), transparent);
+  opacity: 0; transition: opacity var(--transition);
+}
+.mv-card:hover { transform: translateY(-8px); border-color: rgba(255,122,0,0.35); box-shadow: 0 20px 60px rgba(255,122,0,0.12); }
+.mv-card:hover::before { opacity: 1; }
+.mv-icon { font-size: 2.8rem; margin-bottom: 20px; display: block; }
+.mv-label { font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--orange); font-weight: 600; margin-bottom: 14px; }
+.mv-title { font-family: var(--font-heading); font-size: 1.5rem; margin-bottom: 16px; }
+.mv-text { color: var(--text-muted); line-height: 1.8; font-size: 0.95rem; }
+
+/* ---------- Services ---------- */
+#services { background: linear-gradient(180deg, #1a0030 0%, #0d001a 100%); }
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 22px; max-width: 1200px; margin: 60px auto 0;
+}
+.service-card {
+  background: var(--card-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg); padding: 32px 26px;
+  backdrop-filter: blur(10px);
+  transition: all var(--transition);
+  cursor: default; position: relative; overflow: hidden;
+}
+.service-card::after {
+  content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, var(--orange), var(--purple-light));
+  transform: scaleX(0); transition: transform var(--transition);
+}
+.service-card:hover { transform: translateY(-6px); border-color: rgba(255,122,0,0.4); box-shadow: 0 16px 48px rgba(255,122,0,0.15), 0 0 0 1px rgba(255,122,0,0.1); }
+.service-card:hover::after { transform: scaleX(1); }
+.service-icon { font-size: 2.4rem; margin-bottom: 16px; display: block; }
+.service-name { font-family: var(--font-heading); font-size: 1.05rem; font-weight: 700; margin-bottom: 10px; }
+.service-desc { font-size: 0.83rem; color: var(--text-muted); line-height: 1.7; }
+
+/* ---------- Process / Roadmap ---------- */
+#process {
+  background: linear-gradient(160deg, #0d001a, #1a0030);
+  overflow: hidden; padding: 100px 5%;
+}
+.process-header { text-align: center; max-width: 700px; margin: 0 auto 80px; }
+.roadmap-container { max-width: 900px; margin: 0 auto; position: relative; }
+.roadmap-track {
+  position: absolute; left: 50%; top: 0; bottom: 0; width: 2px;
+  background: linear-gradient(to bottom, transparent, var(--purple-light) 10%, var(--purple-light) 90%, transparent);
+  transform: translateX(-50%);
+}
+.roadmap-track-fill {
+  position: absolute; left: 50%; top: 0; width: 2px;
+  background: linear-gradient(to bottom, var(--orange), var(--orange-light));
+  transform: translateX(-50%);
+  height: 0%; transition: height 0.1s linear;
+  box-shadow: 0 0 12px var(--orange);
+}
+.roadmap-step {
+  display: flex; align-items: center; position: relative;
+  margin-bottom: 60px; gap: 0;
+}
+.roadmap-step:nth-child(even) { flex-direction: row-reverse; }
+.roadmap-step-content {
+  width: calc(50% - 48px);
+  background: var(--card-bg); border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg); padding: 28px 26px;
+  backdrop-filter: blur(10px); transition: all var(--transition);
+}
+.roadmap-step:nth-child(even) .roadmap-step-content { margin-left: 48px; }
+.roadmap-step:nth-child(odd) .roadmap-step-content { margin-right: 48px; }
+.roadmap-step-content:hover { border-color: rgba(255,122,0,0.35); box-shadow: 0 10px 40px rgba(255,122,0,0.12); }
+.roadmap-dot-wrap {
+  position: absolute; left: 50%; transform: translateX(-50%);
+  width: 56px; height: 56px; z-index: 2;
+}
+.roadmap-dot {
+  width: 56px; height: 56px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--orange), #E65000);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.3rem; box-shadow: 0 0 24px var(--orange-glow);
+  transition: all var(--transition);
+}
+.roadmap-step.active .roadmap-dot { box-shadow: 0 0 40px var(--orange); transform: scale(1.15); }
+.step-num { font-size: 0.68rem; color: var(--orange); font-weight: 700; letter-spacing: 0.1em; margin-bottom: 8px; text-transform: uppercase; }
+.step-title { font-family: var(--font-heading); font-size: 1.2rem; font-weight: 700; margin-bottom: 10px; }
+.step-desc { font-size: 0.83rem; color: var(--text-muted); line-height: 1.7; }
+
+/* ---------- Why Choose Us ---------- */
+#why-us { background: linear-gradient(160deg, #1a0030 0%, #200040 100%); }
+.why-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 24px; max-width: 1100px; margin: 60px auto 0;
+}
+.why-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: var(--radius-lg); padding: 36px 28px;
+  transition: all var(--transition);
+  position: relative; overflow: hidden;
+}
+.why-card::before {
+  content: ''; position: absolute; top: -60%; right: -30%;
+  width: 180px; height: 180px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,122,0,0.08), transparent 70%);
+  transition: all var(--transition);
+}
+.why-card:hover { transform: translateY(-6px); border-color: rgba(255,122,0,0.3); }
+.why-card:hover::before { transform: scale(1.4); }
+.why-icon { font-size: 2.4rem; margin-bottom: 18px; }
+.why-title { font-family: var(--font-heading); font-size: 1.1rem; font-weight: 700; margin-bottom: 10px; }
+.why-desc { font-size: 0.83rem; color: var(--text-muted); line-height: 1.7; }
+
+/* ---------- Testimonials ---------- */
+#testimonials {
+  background: linear-gradient(180deg, #200040 0%, #0d001a 100%);
+  overflow: hidden;
+}
+.testimonials-header { text-align: center; max-width: 600px; margin: 0 auto 60px; }
+.testimonial-slider { position: relative; max-width: 900px; margin: 0 auto; overflow: hidden; }
+.testimonial-track { display: flex; transition: transform 0.6s cubic-bezier(0.4,0,0.2,1); }
+.testimonial-card { min-width: 100%; padding: 0 20px; }
+.testimonial-inner {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: var(--radius-lg); padding: 44px;
+  backdrop-filter: blur(16px); text-align: center;
+  position: relative;
+}
+.testimonial-inner::before {
+  content: '"'; position: absolute; top: -10px; left: 30px;
+  font-size: 7rem; line-height: 1; color: rgba(255,122,0,0.15);
+  font-family: var(--font-heading);
+}
+.testimonial-stars { color: var(--orange); font-size: 1.1rem; margin-bottom: 20px; letter-spacing: 3px; }
+.testimonial-text { font-size: 1.05rem; line-height: 1.8; color: var(--off-white); font-style: italic; max-width: 600px; margin: 0 auto 28px; }
+.testimonial-author { display: flex; align-items: center; justify-content: center; gap: 14px; }
+.author-avatar {
+  width: 52px; height: 52px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--purple-mid), var(--orange));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem;
+}
+.author-name { font-weight: 600; font-size: 0.95rem; }
+.author-role { font-size: 0.75rem; color: var(--text-muted); }
+.slider-controls { display: flex; justify-content: center; gap: 12px; margin-top: 36px; }
+.slider-dot {
+  width: 10px; height: 10px; border-radius: 50%;
+  background: rgba(255,255,255,0.2); cursor: pointer; transition: all var(--transition);
+}
+.slider-dot.active { background: var(--orange); box-shadow: 0 0 10px var(--orange); width: 30px; border-radius: 5px; }
+.slider-btn {
+  width: 44px; height: 44px; border-radius: 50%;
+  background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12);
+  color: var(--white); font-size: 1.1rem; cursor: pointer;
+  transition: all var(--transition); display: flex; align-items: center; justify-content: center;
+}
+.slider-btn:hover { background: rgba(255,122,0,0.2); border-color: var(--orange); }
+
+/* ---------- Contact ---------- */
+#contact { background: linear-gradient(160deg, #0d001a, #160025); }
+.contact-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 70px; align-items: start;
+  max-width: 1100px; margin: 60px auto 0;
+}
+.contact-info-item {
+  display: flex; gap: 16px; align-items: flex-start;
+  margin-bottom: 28px;
+}
+.contact-icon {
+  width: 48px; height: 48px; min-width: 48px; border-radius: var(--radius-sm);
+  background: rgba(255,122,0,0.12); border: 1px solid rgba(255,122,0,0.2);
+  display: flex; align-items: center; justify-content: center; font-size: 1.2rem;
+}
+.contact-info-label { font-size: 0.72rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 4px; }
+.contact-info-val { font-size: 0.95rem; font-weight: 500; }
+.contact-social { display: flex; gap: 12px; margin-top: 36px; }
+.contact-social a {
+  width: 44px; height: 44px; border-radius: 50%;
+  background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1rem; transition: all var(--transition);
+}
+.contact-social a:hover { background: rgba(255,122,0,0.15); border-color: var(--orange); transform: translateY(-3px); }
+.contact-form-wrap {
+  background: var(--card-bg); border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg); padding: 40px; backdrop-filter: blur(10px);
+}
+.form-group { margin-bottom: 20px; }
+.form-group label { display: block; font-size: 0.78rem; font-weight: 500; color: var(--text-muted); margin-bottom: 8px; letter-spacing: 0.05em; }
+.form-group input, .form-group select, .form-group textarea {
+  width: 100%; background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1); border-radius: var(--radius-sm);
+  padding: 13px 16px; color: var(--white); font-size: 0.9rem;
+  transition: border-color var(--transition), box-shadow var(--transition);
+  outline: none;
+}
+.form-group select option { background: #200040; color: var(--white); }
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+  border-color: var(--orange); box-shadow: 0 0 0 3px rgba(255,122,0,0.12);
+}
+.form-group textarea { resize: vertical; min-height: 100px; }
+.form-submit-row { display: flex; gap: 12px; flex-wrap: wrap; }
+
+/* ---------- Enquiry Popup ---------- */
+#enquiry-popup-overlay {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.65);
+  backdrop-filter: blur(6px); z-index: 8000;
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; visibility: hidden; transition: all var(--transition);
+  padding: 20px;
+}
+#enquiry-popup-overlay.open { opacity: 1; visibility: visible; }
+.popup-box {
+  background: linear-gradient(160deg, #1a0040, #280050);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: var(--radius-lg); padding: 44px 40px;
+  width: 100%; max-width: 540px; position: relative;
+  transform: scale(0.9) translateY(20px);
+  transition: transform var(--transition);
+  max-height: 90vh; overflow-y: auto;
+}
+#enquiry-popup-overlay.open .popup-box { transform: scale(1) translateY(0); }
+.popup-close {
+  position: absolute; top: 18px; right: 18px;
+  width: 34px; height: 34px; border-radius: 50%;
+  background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.12);
+  color: var(--white); font-size: 1rem; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: all var(--transition);
+}
+.popup-close:hover { background: rgba(255,0,0,0.2); border-color: rgba(255,0,0,0.4); }
+.popup-title { font-family: var(--font-heading); font-size: 1.6rem; margin-bottom: 6px; }
+.popup-sub { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 28px; }
+.btn-wa {
+  background: linear-gradient(135deg, #25D366, #128C7E);
+  color: var(--white); padding: 13px 24px; border-radius: 99px;
+  font-weight: 600; font-size: 0.88rem; border: none; cursor: pointer;
+  transition: all var(--transition); display: inline-flex; align-items: center; gap: 8px;
+}
+.btn-wa:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(37,211,102,0.3); }
+
+/* Toast */
+#toast {
+  position: fixed; bottom: 80px; left: 50%; transform: translateX(-50%) translateY(20px);
+  background: #1a3a1a; border: 1px solid #25D366; color: #25D366;
+  padding: 14px 28px; border-radius: 99px; font-size: 0.88rem; font-weight: 500;
+  z-index: 9999; opacity: 0; transition: all 0.4s ease; pointer-events: none;
+}
+#toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+#toast.error-toast { background: #3a1a1a; border-color: #ff4444; color: #ff6666; }
+
+/* ---------- Footer ---------- */
+footer {
+  background: linear-gradient(160deg, #0a0015, #160025);
+  padding: 70px 5% 30px;
+  border-top: 1px solid rgba(255,255,255,0.06);
+}
+.footer-grid {
+  display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 50px;
+  max-width: 1200px; margin: 0 auto 50px;
+}
+.footer-brand-name {
+  font-family: var(--font-heading); font-size: 1.3rem; font-weight: 700;
+  background: linear-gradient(135deg, var(--orange), #FF3D00);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  margin: 12px 0 6px;
+}
+.footer-tagline { font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.15em; margin-bottom: 16px; }
+.footer-desc { font-size: 0.83rem; color: var(--text-muted); line-height: 1.8; max-width: 280px; }
+.footer-social { display: flex; gap: 10px; margin-top: 20px; }
+.footer-social a {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.9rem; transition: all var(--transition);
+}
+.footer-social a:hover { background: rgba(255,122,0,0.15); border-color: var(--orange); transform: translateY(-3px); }
+.footer-col-title { font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: var(--white); margin-bottom: 20px; }
+.footer-links { display: flex; flex-direction: column; gap: 10px; }
+.footer-links a { font-size: 0.83rem; color: var(--text-muted); transition: color var(--transition); }
+.footer-links a:hover { color: var(--orange); }
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.06);
+  padding-top: 28px; text-align: center;
+  color: var(--text-muted); font-size: 0.78rem;
+  max-width: 1200px; margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+}
+.footer-bottom span { color: var(--orange); }
+
+/* ---------- Back to Top ---------- */
+#back-top {
+  position: fixed; bottom: 28px; right: 20px; z-index: 500;
+  width: 44px; height: 44px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--purple-mid), var(--purple-light));
+  border: 1px solid rgba(255,255,255,0.15);
+  color: var(--white); font-size: 1rem; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: all var(--transition);
+  opacity: 0; visibility: hidden;
+}
+#back-top.show { opacity: 1; visibility: visible; }
+#back-top:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(107,0,176,0.4); }
+
+/* ---------- Keyframes ---------- */
+@keyframes fadeUp { to { opacity:1; transform:translateY(0); } }
+@keyframes float { 0%,100%{transform:translateY(0px);} 50%{transform:translateY(-12px);} }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1100px) {
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 40px; }
+}
+@media (max-width: 900px) {
+  .about-grid, .contact-grid, .mv-grid { grid-template-columns: 1fr; gap: 40px; }
+  .roadmap-step, .roadmap-step:nth-child(even) { flex-direction: column; align-items: flex-start; padding-left: 56px; }
+  .roadmap-track, .roadmap-track-fill { left: 24px; }
+  .roadmap-dot-wrap { left: 0; transform: none; top: 0; }
+  .roadmap-step-content { width: 100% !important; margin: 0 !important; }
+  .roadmap-step:nth-child(even) .roadmap-step-content { margin-left: 0 !important; }
+}
+
+/* ---- Mobile Nav ---- */
+@media (max-width: 768px) {
+  section { padding: 70px 5%; }
+
+  /* Hide desktop nav items */
+  .nav-menu {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(10,0,25,0.97);
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 32px;
+    backdrop-filter: blur(20px);
+    z-index: 1000;
+  }
+  .nav-menu.open {
+    display: flex;
+  }
+  .nav-menu a { font-size: 1.1rem; }
+
+  /* Show hamburger */
+  .hamburger { display: flex; }
+
+  /* Hide desktop CTA */
+  .nav-cta { display: none; }
+
+  .social-float { right: 10px; }
+  .social-float a { width: 34px; height: 34px; font-size: 0.9rem; }
+  .counters-grid { grid-template-columns: repeat(2, 1fr); }
+  .footer-grid { grid-template-columns: 1fr; gap: 30px; }
+  .footer-bottom { text-align: center; flex-direction: column; }
+  .popup-box { padding: 32px 24px; }
+  #back-top { right: 16px; bottom: 16px; }
+}
+@media (max-width: 480px) {
+  .hero-badge-row { gap: 8px; }
+  .hero-badge { font-size: 0.68rem; padding: 6px 12px; }
+  .hero-btns { flex-direction: column; align-items: center; }
+  .btn-primary, .btn-outline { width: 100%; max-width: 280px; text-align: center; }
+  .services-grid { grid-template-columns: 1fr; }
+  .why-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 360px) {
+  #navbar { padding: 14px 4%; }
+  .nav-brand-name { font-size: 1rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- Scroll Progress Bar -->
+<div id="scroll-progress"></div>
+
+<!-- Loading Screen -->
+<div id="loader">
+  <div style="width:100px;height:100px;background:linear-gradient(135deg,#6A00B0,#FF7A00);border-radius:50%;display:flex;align-items:center;justify-content:center;margin-bottom:24px;animation:loaderPulse 1.2s ease infinite;">
+    <span style="font-family:var(--font-heading);font-size:1.1rem;font-weight:700;color:#fff;letter-spacing:0.03em;">BM</span>
+  </div>
+  <div class="loader-bar"><div class="loader-fill"></div></div>
+</div>
+
+<!-- Toast -->
+<div id="toast"></div>
+
+<!-- Social Float -->
+<div class="social-float">
+  <a href="https://wa.me/919944699913" target="_blank" class="wa" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+  <a href="https://instagram.com" target="_blank" class="ig" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+  <a href="https://facebook.com" target="_blank" class="fb" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+  <a href="https://linkedin.com" target="_blank" class="li" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+</div>
+
+<!-- Back to Top -->
+<button id="back-top" aria-label="Back to top"><i class="fas fa-chevron-up"></i></button>
+
+<!-- ============================================================
+     NAVBAR
+     ============================================================ -->
+<nav id="navbar">
+  <a href="#hero" class="nav-brand">
+    <div style="width:44px;height:44px;background:linear-gradient(135deg,#6A00B0,#FF7A00);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+      <span style="font-family:var(--font-heading);font-size:0.85rem;font-weight:700;color:#fff;">BM</span>
+    </div>
+    <div class="nav-brand-text">
+      <span class="nav-brand-name">BRAND MAKER</span>
+      <span class="nav-brand-tagline">Your Target Our Business</span>
+    </div>
+  </a>
+
+  <button class="hamburger" id="hamburger-btn" aria-label="Toggle menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+
+  <ul class="nav-menu" id="nav-menu" role="navigation">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#why-us">Why Choose Us</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+
+  <a href="#" id="nav-enquiry-btn" class="nav-cta">Get Started</a>
+</nav>
+
+<!-- ============================================================
+     HERO SECTION
+     ============================================================ -->
+<section id="hero">
+  <canvas id="particles-canvas"></canvas>
+
+  <div class="hero-content">
+    <div class="hero-badge-row reveal" data-delay="0.1">
+      <div class="hero-badge"><span class="badge-dot"></span> 6+ Years Experience</div>
+      <div class="hero-badge"><span class="badge-dot"></span> 50+ Projects</div>
+      <div class="hero-badge"><span class="badge-dot"></span> 100+ Happy Clients</div>
+      <div class="hero-badge"><span class="badge-dot"></span> Proven Growth Results</div>
+    </div>
+
+    <h1 class="hero-headline">YOUR TARGET<br/>OUR BUSINESS</h1>
+
+    <p class="hero-sub">We build brands that grow faster, smarter, and stronger. Elevate your business with data-driven marketing and creative strategy.</p>
+
+    <div class="hero-btns">
+      <button id="hero-enquiry-btn" class="btn-primary"><i class="fas fa-rocket" style="margin-right:8px"></i>Get Started</button>
+      <a href="#services" class="btn-outline"><i class="fas fa-eye" style="margin-right:8px"></i>View Services</a>
+    </div>
+  </div>
+
+  <div class="hero-scroll-indicator">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- ============================================================
+     ABOUT SECTION
+     ============================================================ -->
+<section id="about">
+  <div style="text-align:center; max-width:700px; margin:0 auto 60px;">
+    <div class="section-tag reveal"><i class="fas fa-circle-dot" style="font-size:0.6rem"></i> Who We Are</div>
+    <h2 class="section-title reveal" data-delay="0.1">About <span>Brand Maker</span></h2>
+    <p class="section-desc reveal" data-delay="0.2" style="margin:0 auto;">We are a creative digital marketing and branding agency dedicated to helping businesses grow through strategy, design, content, and technology.</p>
+  </div>
+
+  <div class="about-grid" style="max-width:1200px; margin:0 auto;">
+    <div class="about-visual reveal-left">
+      <div class="about-img-frame">
+        <div class="about-img-inner">
+          <div style="width:180px;height:180px;background:linear-gradient(135deg,#6A00B0,#FF7A00);border-radius:50%;display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 0 40px rgba(255,122,0,0.35));">
+            <span style="font-family:var(--font-heading);font-size:3rem;font-weight:700;color:#fff;">BM</span>
+          </div>
+        </div>
+      </div>
+      <div class="about-float-badge top-right">🏆 Top Agency</div>
+      <div class="about-float-badge bottom-left">⚡ Fast Results</div>
+    </div>
+
+    <div class="about-content reveal-right">
+      <div class="section-tag" style="margin-bottom:18px"><i class="fas fa-circle-dot" style="font-size:0.6rem"></i> Our Story</div>
+      <h3 class="section-title" style="font-size:clamp(1.5rem,3vw,2.2rem); margin-bottom:18px">Crafting Brands That <span>Inspire Growth</span></h3>
+      <p class="about-text">Brand Maker is a creative digital marketing and branding agency focused on helping businesses grow through strategy, design, content, marketing, and technology.</p>
+      <p class="about-text">From startups to established enterprises, we deliver tailored solutions that drive real business results. Our passionate team combines creativity with data-driven strategies to build brands that stand out.</p>
+
+      <div class="counters-grid" style="margin-top:32px">
+        <div class="counter-card reveal" data-delay="0.1">
+          <div class="counter-num" data-count="50" data-suffix="+">0+</div>
+          <div class="counter-label">Projects Done</div>
+        </div>
+        <div class="counter-card reveal" data-delay="0.2">
+          <div class="counter-num" data-count="100" data-suffix="+">0+</div>
+          <div class="counter-label">Happy Clients</div>
+        </div>
+        <div class="counter-card reveal" data-delay="0.3">
+          <div class="counter-num" data-count="6" data-suffix="+">0+</div>
+          <div class="counter-label">Years Experience</div>
+        </div>
+        <div class="counter-card reveal" data-delay="0.4">
+          <div class="counter-num">24/7</div>
+          <div class="counter-label">Support Available</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     MISSION & VISION
+     ============================================================ -->
+<section id="mission-vision">
+  <div style="text-align:center; max-width:700px; margin:0 auto 60px;">
+    <div class="section-tag reveal"><i class="fas fa-circle-dot" style="font-size:0.6rem"></i> Our Direction</div>
+    <h2 class="section-title reveal" data-delay="0.1">Mission <span>&</span> Vision</h2>
+  </div>
+
+  <div class="mv-grid" style="max-width:1000px; margin:0 auto;">
+    <div class="mv-card reveal-left">
+      <span class="mv-icon">🎯</span>
+      <div class="mv-label">Our Mission</div>
+      <h3 class="mv-title">Empowering Brands to Grow</h3>
+      <p class="mv-text">To empower businesses with creative branding and result-driven marketing solutions that drive measurable growth, strengthen market presence, and create lasting customer connections.</p>
+    </div>
+    <div class="mv-card reveal-right">
+      <span class="mv-icon">🚀</span>
+      <div class="mv-label">Our Vision</div>
+      <h3 class="mv-title">Trusted Growth Partner</h3>
+      <p class="mv-text">To become the most trusted creative growth partner for businesses worldwide — a brand synonymous with innovation, quality, and transformative marketing that delivers exceptional results.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SERVICES
+     ============================================================ -->
+<section id="services">
+  <div style="text-align:center; max-width:700px; margin:0 auto 60px;">
+    <div class="section-tag reveal"><i class="fas fa-circle-dot" style="font-size:0.6rem"></i> What We Do</div>
+    <h2 class="section-title reveal" data-delay="0.1">Our <span>Services</span></h2>
+    <p class="section-desc reveal" data-delay="0.2" style="margin:0 auto;">Comprehensive creative and digital marketing solutions crafted to elevate your brand at every touchpoint.</p>
+  </div>
+
+  <div class="services-grid" style="max-width:1200px; margin:0 auto;">
+    <div class="service-card reveal" data-delay="0.05"><span class="service-icon">📱</span><h3 class="service-name">Social Media Marketing</h3><p class="service-desc">Strategic content creation and community management that grows your social presence and drives engagement.</p></div>
+    <div class="service-card reveal" data-delay="0.1"><span class="service-icon">🎨</span><h3 class="service-name">Branding</h3><p class="service-desc">Complete brand identity development — logo, visuals, tone of voice — that makes your business unforgettable.</p></div>
+    <div class="service-card reveal" data-delay="0.15"><span class="service-icon">🔍</span><h3 class="service-name">SEO Optimization</h3><p class="service-desc">Data-driven SEO strategies that boost your search rankings and bring qualified organic traffic.</p></div>
+    <div class="service-card reveal" data-delay="0.2"><span class="service-icon">💻</span><h3 class="service-name">Website Design</h3><p class="service-desc">Premium responsive websites that combine stunning design with seamless user experience and performance.</p></div>
+    <div class="service-card reveal" data-delay="0.25"><span class="service-icon">⚡</span><h3 class="service-name">Lead Generation</h3><p class="service-desc">Targeted campaigns that attract, nurture, and convert high-quality leads into paying customers.</p></div>
+    <div class="service-card reveal" data-delay="0.3"><span class="service-icon">📸</span><h3 class="service-name">Photography</h3><p class="service-desc">Professional commercial photography that showcases your brand, products, and team beautifully.</p></div>
+    <div class="service-card reveal" data-delay="0.1"><span class="service-icon">🎬</span><h3 class="service-name">Videography</h3><p class="service-desc">Cinematic video production for brands — brand films, reels, testimonials, and promotional videos.</p></div>
+    <div class="service-card reveal" data-delay="0.15"><span class="service-icon">📦</span><h3 class="service-name">Product Shoots</h3><p class="service-desc">High-impact product photography that highlights every detail and drives purchase decisions.</p></div>
+    <div class="service-card reveal" data-delay="0.2"><span class="service-icon">🎥</span><h3 class="service-name">Corporate Videos</h3><p class="service-desc">Professional corporate video production — company profiles, training videos, and investor presentations.</p></div>
+    <div class="service-card reveal" data-delay="0.25"><span class="service-icon">💍</span><h3 class="service-name">Wedding &amp; Event Shoots</h3><p class="service-desc">Elegant wedding and event photography &amp; videography that captures every precious memory.</p></div>
+    <div class="service-card reveal" data-delay="0.3"><span class="service-icon">📣</span><h3 class="service-name">Ads Campaign</h3><p class="service-desc">High-converting Google, Meta, and social media ad campaigns that maximize ROI and brand reach.</p></div>
+    <div class="service-card reveal" data-delay="0.35"><span class="service-icon">🏠</span><h3 class="service-name">Real Estate Shoots</h3><p class="service-desc">Stunning real estate photography and virtual tours that attract buyers and boost property value.</p></div>
+  </div>
+</section>
+
+<!-- ============================================================
+     PROCESS / ROADMAP
+     ============================================================ -->
+<section id="process">
+  <div class="process-header">
+    <div class="section-tag reveal" style="display:inline-flex; justify-content:center;"><i class="fas fa-circle-dot" style="font-size:0.6rem"></i> How We Work</div>
+    <h2 class="section-title reveal" data-delay="0.1">The Brand Maker <span>Process</span></h2>
+    <p class="section-desc reveal" data-delay="0.2" style="margin:0 auto;">Our proven 6-step roadmap transforms your vision into measurable growth, guiding every project from research to results.</p>
+  </div>
+
+  <div class="roadmap-container">
+    <div class="roadmap-track"></div>
+    <div class="roadmap-track-fill"></div>
+
+    <div class="roadmap-step reveal">
+      <div class="roadmap-step-content">
+        <div class="step-num">Step 01</div>
+        <h3 class="step-title">🔬 Research</h3>
+        <p class="step-desc">Deep-dive into your industry, competitors, and target audience. We gather data-driven insights that form the foundation of every successful campaign and brand strategy.</p>
+      </div>
+      <div class="roadmap-dot-wrap"><div class="roadmap-dot"><i class="fas fa-search" style="color:#fff; font-size:1.1rem"></i></div></div>
+    </div>
+
+    <div class="roadmap-step reveal" data-delay="0.1">
+      <div class="roadmap-step-content">
+        <div class="step-num">Step 02</div>
+        <h3 class="step-title">📋 Strategy</h3>
+        <p class="step-desc">Building a custom roadmap aligned to your goals. We define clear KPIs, timelines, channels, and messaging frameworks designed for maximum impact and ROI.</p>
+      </div>
+      <div class="roadmap-dot-wrap"><div class="roadmap-dot"><i class="fas fa-chess" style="color:#fff; font-size:1.1rem"></i></div></div>
+    </div>
+
+    <div class="roadmap-step reveal" data-delay="0.15">
+      <div class="roadmap-step-content">
+        <div class="step-num">Step 03</div>
+        <h3 class="step-title">🎨 Branding</h3>
+        <p class="step-desc">Crafting your visual identity, messaging, and brand personality. From logo design to tone of voice, every element is built to resonate and inspire trust.</p>
+      </div>
+      <div class="roadmap-dot-wrap"><div class="roadmap-dot"><i class="fas fa-palette" style="color:#fff; font-size:1.1rem"></i></div></div>
+    </div>
+
+    <div class="roadmap-step reveal" data-delay="0.2">
+      <div class="roadmap-step-content">
+        <div class="step-num">Step 04</div>
+        <h3 class="step-title">📣 Marketing</h3>
+        <p class="step-desc">Multi-channel campaigns across social media, SEO, email, and paid ads. We execute with precision, optimizing in real-time to ensure maximum reach and engagement.</p>
+      </div>
+      <div class="roadmap-dot-wrap"><div class="roadmap-dot"><i class="fas fa-bullhorn" style="color:#fff; font-size:1.1rem"></i></div></div>
+    </div>
+
+    <div class="roadmap-step reveal" data-delay="0.25">
+      <div class="roadmap-step-content">
+        <div class="step-num">Step 05</div>
+        <h3 class="step-title">⚡ Lead Generation</h3>
+        <p class="step-desc">Converting awareness into qualified leads through targeted funnels, landing pages, and nurture sequences designed to move prospects toward purchase decisions.</p>
+      </div>
+      <div class="roadmap-dot-wrap"><div class="roadmap-dot"><i class="fas fa-magnet" style="color:#fff; font-size:1.1rem"></i></div></div>
+    </div>
+
+    <div class="roadmap-step reveal" data-delay="0.3">
+      <div class="roadmap-step-content">
+        <div class="step-num">Step 06</div>
+        <h3 class="step-title">📈 Growth</h3>
+        <p class="step-desc">Continuous analysis, reporting, and optimization. We scale what works, refine what doesn't, and ensure your brand keeps growing stronger month over month.</p>
+      </div>
+      <div class="roadmap-dot-wrap"><div class="roadmap-dot"><i class="fas fa-chart-line" style="color:#fff; font-size:1.1rem"></i></div></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============================================================
+     WHY CHOOSE US
+     ============================================================ -->
+<section id="why-us">
+  <div style="text-align:center; max-width:700px; margin:0 auto 60px;">
+    <div class="section-tag reveal"><i class="fas fa-circle-dot" style="font-size:0.6rem"></i> Our Edge</div>
+    <h2 class="section-title reveal" data-delay="0.1">Why Choose <span>Brand Maker</span></h2>
+    <p class="section-desc reveal" data-delay="0.2" style="margin:0 auto;">We combine creativity, data intelligence, and relentless execution to deliver results that go beyond expectations.</p>
+  </div>
+
+  <div class="why-grid" style="max-width:1100px; margin:0 auto;">
+    <div class="why-card reveal" data-delay="0.05"><div class="why-icon">🧠</div><h3 class="why-title">Creative Team</h3><p class="why-desc">Our designers, strategists, and marketers think boldly and work collaboratively to produce work that genuinely stands out in crowded markets.</p></div>
+    <div class="why-card reveal" data-delay="0.1"><div class="why-icon">📊</div><h3 class="why-title">Data-Driven Marketing</h3><p class="why-desc">Every decision backed by real analytics. We track metrics that matter and continuously optimize campaigns to maximize your return on investment.</p></div>
+    <div class="why-card reveal" data-delay="0.15"><div class="why-icon">⚡</div><h3 class="why-title">Fast Support</h3><p class="why-desc">24/7 availability with rapid response times. Your business doesn't sleep, and neither do we — always here when you need us most.</p></div>
+    <div class="why-card reveal" data-delay="0.2"><div class="why-icon">🎯</div><h3 class="why-title">Result-Oriented Strategy</h3><p class="why-desc">We don't just create — we deliver measurable outcomes. Every campaign, every design, every post is built with your growth goals in mind.</p></div>
+    <div class="why-card reveal" data-delay="0.25"><div class="why-icon">💎</div><h3 class="why-title">Premium Quality</h3><p class="why-desc">We maintain the highest standards in everything we produce. Premium execution, premium materials, premium results — no compromises.</p></div>
+    <div class="why-card reveal" data-delay="0.3"><div class="why-icon">🤝</div><h3 class="why-title">Transparent Process</h3><p class="why-desc">Clear communication, regular updates, and full visibility into your campaigns. You're always in control and informed at every step.</p></div>
+  </div>
+</section>
+
+<!-- ============================================================
+     TESTIMONIALS
+     ============================================================ -->
+<section id="testimonials">
+  <div class="testimonials-header reveal">
+    <div class="section-tag" style="display:inline-flex; justify-content:center;"><i class="fas fa-circle-dot" style="font-size:0.6rem"></i> Client Reviews</div>
+    <h2 class="section-title">What Our <span>Clients Say</span></h2>
+    <p class="section-desc" style="margin:0 auto;">Real results, real relationships. Here's what our clients have to say about working with Brand Maker.</p>
+  </div>
+
+  <div class="testimonial-slider">
+    <div class="testimonial-track">
+      <div class="testimonial-card">
+        <div class="testimonial-inner">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">Brand Maker completely transformed our online presence. Their social media strategy helped our business grow faster than expected. The team is incredibly creative and always delivers on time.</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">👨‍💼</div>
+            <div><div class="author-name">Rajesh Kumar</div><div class="author-role">CEO, TechVentures India</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-inner">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">Excellent branding and marketing support. Brand Maker redesigned our entire brand identity and the results were outstanding. Our customer recognition has doubled since working with them.</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">👩‍💼</div>
+            <div><div class="author-name">Priya Sharma</div><div class="author-role">Founder, Bloom Boutique</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-inner">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">Professional team with genuinely creative ideas. The website they built for us is beautiful and our enquiry rate has tripled. Their lead generation campaigns are exceptional — highly recommended!</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">👨‍🍳</div>
+            <div><div class="author-name">Arun Patel</div><div class="author-role">Owner, Spice Garden Restaurant</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-inner">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">Working with Brand Maker was a game-changer for our real estate business. Their property shoots are stunning and the ad campaigns they ran brought in more qualified leads than we've ever had.</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">🏡</div>
+            <div><div class="author-name">Meena Reddy</div><div class="author-role">Director, Prime Properties</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:flex; align-items:center; justify-content:center; gap:16px; margin-top:36px;">
+      <button class="slider-btn slider-prev" aria-label="Previous"><i class="fas fa-chevron-left"></i></button>
+      <div class="slider-controls">
+        <div class="slider-dot active"></div>
+        <div class="slider-dot"></div>
+        <div class="slider-dot"></div>
+        <div class="slider-dot"></div>
+      </div>
+      <button class="slider-btn slider-next" aria-label="Next"><i class="fas fa-chevron-right"></i></button>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     CONTACT
+     ============================================================ -->
+<section id="contact">
+  <div style="text-align:center; max-width:700px; margin:0 auto 60px;">
+    <div class="section-tag reveal"><i class="fas fa-circle-dot" style="font-size:0.6rem"></i> Get In Touch</div>
+    <h2 class="section-title reveal" data-delay="0.1">Let's <span>Connect</span></h2>
+    <p class="section-desc reveal" data-delay="0.2" style="margin:0 auto;">Ready to grow your brand? Reach out and let's start building something remarkable together.</p>
+  </div>
+
+  <div class="contact-grid" style="max-width:1100px; margin:0 auto;">
+    <div class="reveal-left">
+      <div class="contact-info-item">
+        <div class="contact-icon">📞</div>
+        <div>
+          <div class="contact-info-label">Phone</div>
+          <div class="contact-info-val"><a href="tel:+919944699913">+91 99446 99913</a></div>
+        </div>
+      </div>
+      <div class="contact-info-item">
+        <div class="contact-icon">📧</div>
+        <div>
+          <div class="contact-info-label">Email</div>
+          <div class="contact-info-val"><a href="mailto:brandmaker.dm@gmail.com">brandmaker.dm@gmail.com</a></div>
+        </div>
+      </div>
+      <div class="contact-info-item">
+        <div class="contact-icon">📍</div>
+        <div>
+          <div class="contact-info-label">Office Address</div>
+          <div class="contact-info-val">Near Serfoji college, RR Nagar, Thanjavur, 613005</div>
+        </div>
+      </div>
+      <div class="contact-info-item">
+        <div class="contact-icon" style="background:rgba(37,211,102,0.12); border-color:rgba(37,211,102,0.25);">
+          <i class="fab fa-whatsapp" style="color:#25D366; font-size:1.2rem"></i>
+        </div>
+        <div>
+          <div class="contact-info-label">WhatsApp</div>
+          <div class="contact-info-val">
+            <a href="https://wa.me/919944699913?text=Hi%20Brand%20Maker!" target="_blank" style="color:#25D366">Chat on WhatsApp</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-social">
+        <a href="https://wa.me/919944699913" target="_blank" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+        <a href="https://facebook.com" target="_blank" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://instagram.com" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="https://linkedin.com" target="_blank" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+      </div>
+    </div>
+
+    <div class="contact-form-wrap reveal-right">
+      <h3 style="font-family:var(--font-heading); font-size:1.35rem; margin-bottom:6px;">Send an Enquiry</h3>
+      <p style="font-size:0.83rem; color:var(--text-muted); margin-bottom:24px;">Fill out the form and we'll get back to you within 24 hours.</p>
+
+      <form class="enquiry-form" novalidate>
+        <div class="form-group"><label>Your Name *</label><input type="text" name="name" placeholder="Enter your full name" required/></div>
+        <div class="form-group"><label>Phone Number *</label><input type="tel" name="phone" placeholder="+91 00000 00000" required/></div>
+        <div class="form-group"><label>Email Address *</label><input type="email" name="email" placeholder="hello@yourbusiness.com" required/></div>
+        <div class="form-group">
+          <label>Service Needed *</label>
+          <select name="service" required>
+            <option value="">— Select a Service —</option>
+            <option>Social Media Marketing</option><option>Branding</option><option>SEO Optimization</option>
+            <option>Website Design</option><option>Lead Generation</option><option>Photography</option>
+            <option>Videography</option><option>Product Shoots</option><option>Corporate Videos</option>
+            <option>Wedding &amp; Event Shoots</option><option>Ads Campaign</option><option>Real Estate Shoots</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Message *</label><textarea name="message" rows="3" placeholder="Tell us about your project…" required></textarea></div>
+        <div class="form-submit-row">
+          <button type="submit" class="btn-primary form-submit-btn" style="flex:1"><i class="fas fa-paper-plane" style="margin-right:8px"></i>Send Message</button>
+          <button type="button" class="btn-wa btn-wa-popup"><i class="fab fa-whatsapp"></i> WhatsApp</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div style="width:52px;height:52px;background:linear-gradient(135deg,#6A00B0,#FF7A00);border-radius:50%;display:flex;align-items:center;justify-content:center;">
+        <span style="font-family:var(--font-heading);font-size:1rem;font-weight:700;color:#fff;">BM</span>
+      </div>
+      <div class="footer-brand-name">BRAND MAKER</div>
+      <div class="footer-tagline">Your Target Our Business</div>
+      <p class="footer-desc">A creative digital marketing agency building brands that grow faster, smarter, and stronger through strategy, design, and technology.</p>
+      <div class="footer-social">
+        <a href="https://wa.me/919944699913" target="_blank"><i class="fab fa-whatsapp"></i></a>
+        <a href="https://facebook.com" target="_blank"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://instagram.com" target="_blank"><i class="fab fa-instagram"></i></a>
+        <a href="https://linkedin.com" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+      </div>
+    </div>
+
+    <div>
+      <div class="footer-col-title">Quick Links</div>
+      <nav class="footer-links">
+        <a href="#hero">Home</a><a href="#about">About Us</a>
+        <a href="#mission-vision">Mission &amp; Vision</a><a href="#process">Our Process</a>
+        <a href="#why-us">Why Choose Us</a><a href="#contact">Contact</a>
+      </nav>
+    </div>
+
+    <div>
+      <div class="footer-col-title">Services</div>
+      <nav class="footer-links">
+        <a href="#services">Social Media Marketing</a><a href="#services">Branding &amp; Identity</a>
+        <a href="#services">SEO Optimization</a><a href="#services">Website Design</a>
+        <a href="#services">Lead Generation</a><a href="#services">Photography</a>
+        <a href="#services">Videography</a><a href="#services">Ads Campaign</a>
+      </nav>
+    </div>
+
+    <div>
+      <div class="footer-col-title">Contact Us</div>
+      <nav class="footer-links">
+        <a href="tel:+919944699913">📞 +91 99446 99913</a>
+        <a href="mailto:brandmaker.dm@gmail.com">📧 brandmaker.dm@gmail.com</a>
+        <a href="#">📍 Near Serfoji college, RR Nagar, Thanjavur</a>
+        <a href="https://wa.me/919944699913" target="_blank">💬 WhatsApp Us</a>
+      </nav>
+      <div style="margin-top:20px;">
+        <button id="contact-enquiry-btn" class="btn-primary" style="font-size:0.82rem; padding:11px 22px;">
+          <i class="fas fa-paper-plane" style="margin-right:6px"></i>Quick Enquiry
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <span style="-webkit-text-fill-color:var(--text-muted); color:var(--text-muted);">
+      &copy; 2025 <span>Brand Maker</span>. All rights reserved.
+    </span>
+    <span style="-webkit-text-fill-color:var(--text-muted); color:var(--text-muted);">
+      Crafted with <span>♥</span> Brand Maker Team
+    </span>
+  </div>
+</footer>
+
+<!-- ============================================================
+     ENQUIRY POPUP MODAL
+     ============================================================ -->
+<div id="enquiry-popup-overlay" role="dialog" aria-modal="true" aria-labelledby="popup-title">
+  <div class="popup-box">
+    <button class="popup-close" aria-label="Close popup"><i class="fas fa-times"></i></button>
+    <div style="text-align:center; margin-bottom:28px;">
+      <div style="width:52px;height:52px;background:linear-gradient(135deg,#6A00B0,#FF7A00);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 12px;">
+        <span style="font-family:var(--font-heading);font-size:1rem;font-weight:700;color:#fff;">BM</span>
+      </div>
+    </div>
+    <h2 class="popup-title" id="popup-title">Let's Grow <span style="color:var(--orange)">Together</span></h2>
+    <p class="popup-sub">Fill in your details and our team will connect with you shortly.</p>
+
+    <form class="enquiry-form" novalidate>
+      <div class="form-group"><label>Your Name *</label><input type="text" name="name" placeholder="Enter your full name" required/></div>
+      <div class="form-group"><label>Phone Number *</label><input type="tel" name="phone" placeholder="+91 00000 00000" required/></div>
+      <div class="form-group"><label>Email Address *</label><input type="email" name="email" placeholder="hello@yourbusiness.com" required/></div>
+      <div class="form-group">
+        <label>Service Needed *</label>
+        <select name="service" required>
+          <option value="">— Select a Service —</option>
+          <option>Social Media Marketing</option><option>Branding</option><option>SEO Optimization</option>
+          <option>Website Design</option><option>Lead Generation</option><option>Photography</option>
+          <option>Videography</option><option>Product Shoots</option><option>Corporate Videos</option>
+          <option>Wedding &amp; Event Shoots</option><option>Ads Campaign</option><option>Real Estate Shoots</option>
+        </select>
+      </div>
+      <div class="form-group"><label>Message *</label><textarea name="message" rows="3" placeholder="Tell us about your project…" required></textarea></div>
+      <div class="form-submit-row">
+        <button type="submit" class="btn-primary form-submit-btn" style="flex:1"><i class="fas fa-paper-plane" style="margin-right:8px"></i>Submit Enquiry</button>
+        <button type="button" class="btn-wa btn-wa-popup"><i class="fab fa-whatsapp"></i> WhatsApp</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+/* ============================================
+   BRAND MAKER - script.js (inlined)
+   ============================================ */
+
+document.addEventListener('DOMContentLoaded', () => {
+
+  /* ---- Loader ---- */
+  setTimeout(() => {
+    document.getElementById('loader')?.classList.add('hide');
+  }, 1900);
+
+  /* ---- Scroll Progress ---- */
+  const progressBar = document.getElementById('scroll-progress');
+  const updateProgress = () => {
+    const scrolled = window.scrollY;
+    const total = document.body.scrollHeight - window.innerHeight;
+    if (progressBar) progressBar.style.width = ((scrolled / total) * 100) + '%';
+  };
+
+  /* ---- Navbar ---- */
+  const navbar = document.getElementById('navbar');
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-menu a[href^="#"]');
+
+  const updateNavbar = () => {
+    if (window.scrollY > 60) navbar?.classList.add('scrolled');
+    else navbar?.classList.remove('scrolled');
+    let current = '';
+    sections.forEach(sec => {
+      if (window.scrollY >= sec.offsetTop - 120) current = sec.id;
+    });
+    navLinks.forEach(link => {
+      link.classList.toggle('active', link.getAttribute('href') === '#' + current);
+    });
+  };
+
+  /* ---- Scroll Reveal ---- */
+  const reveals = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        const delay = entry.target.dataset.delay || 0;
+        setTimeout(() => entry.target.classList.add('visible'), delay * 1000);
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  reveals.forEach(el => revealObserver.observe(el));
+
+  /* ---- Animated Counters ---- */
+  const counters = document.querySelectorAll('[data-count]');
+  const counterObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const el = entry.target;
+        const target = parseInt(el.dataset.count);
+        const suffix = el.dataset.suffix || '';
+        const prefix = el.dataset.prefix || '';
+        let current = 0;
+        const step = Math.max(1, Math.floor(target / 60));
+        const timer = setInterval(() => {
+          current += step;
+          if (current >= target) { current = target; clearInterval(timer); }
+          el.textContent = prefix + current + suffix;
+        }, 30);
+        counterObserver.unobserve(el);
+      }
+    });
+  }, { threshold: 0.5 });
+  counters.forEach(el => counterObserver.observe(el));
+
+  /* ---- Particles Canvas ---- */
+  const canvas = document.getElementById('particles-canvas');
+  if (canvas) {
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+
+    const resizeCanvas = () => {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    };
+    resizeCanvas();
+
+    class Particle {
+      constructor() { this.reset(); }
+      reset() {
+        this.x = Math.random() * canvas.width;
+        this.y = Math.random() * canvas.height;
+        this.size = Math.random() * 2.5 + 0.5;
+        this.speedX = (Math.random() - 0.5) * 0.4;
+        this.speedY = (Math.random() - 0.5) * 0.4;
+        this.opacity = Math.random() * 0.5 + 0.1;
+        this.color = Math.random() > 0.5
+          ? `rgba(255,122,0,${this.opacity})`
+          : `rgba(139,31,204,${this.opacity})`;
+      }
+      update() {
+        this.x += this.speedX;
+        this.y += this.speedY;
+        if (this.x < 0 || this.x > canvas.width || this.y < 0 || this.y > canvas.height) this.reset();
+      }
+      draw() {
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fillStyle = this.color;
+        ctx.shadowBlur = 8;
+        ctx.shadowColor = this.color;
+        ctx.fill();
+        ctx.shadowBlur = 0;
+      }
+    }
+
+    const initParticles = () => {
+      particles = [];
+      const count = Math.min(80, Math.floor(canvas.width / 14));
+      for (let i = 0; i < count; i++) particles.push(new Particle());
+    };
+    initParticles();
+
+    const drawLines = () => {
+      for (let i = 0; i < particles.length; i++) {
+        for (let j = i + 1; j < particles.length; j++) {
+          const dx = particles[i].x - particles[j].x;
+          const dy = particles[i].y - particles[j].y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < 100) {
+            ctx.beginPath();
+            ctx.moveTo(particles[i].x, particles[i].y);
+            ctx.lineTo(particles[j].x, particles[j].y);
+            ctx.strokeStyle = `rgba(139,31,204,${0.08 * (1 - dist / 100)})`;
+            ctx.lineWidth = 0.5;
+            ctx.stroke();
+          }
+        }
+      }
+    };
+
+    const animate = () => {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      drawLines();
+      particles.forEach(p => { p.update(); p.draw(); });
+      requestAnimationFrame(animate);
+    };
+    animate();
+
+    window.addEventListener('resize', () => { resizeCanvas(); initParticles(); });
+
+    let mouseX = 0, mouseY = 0;
+    document.addEventListener('mousemove', e => {
+      mouseX = (e.clientX / window.innerWidth - 0.5) * 20;
+      mouseY = (e.clientY / window.innerHeight - 0.5) * 20;
+      const heroContent = document.querySelector('.hero-content');
+      if (heroContent) {
+        heroContent.style.transform = `translate(${mouseX * 0.3}px, ${mouseY * 0.3}px)`;
+      }
+    });
+  }
+
+  /* ---- Testimonial Slider ---- */
+  const track = document.querySelector('.testimonial-track');
+  const dots = document.querySelectorAll('.slider-dot');
+  const totalSlides = document.querySelectorAll('.testimonial-card').length;
+  let currentSlide = 0;
+  let sliderTimer;
+
+  const goToSlide = (n) => {
+    currentSlide = (n + totalSlides) % totalSlides;
+    if (track) track.style.transform = `translateX(-${currentSlide * 100}%)`;
+    dots.forEach((d, i) => d.classList.toggle('active', i === currentSlide));
+  };
+
+  const startAuto = () => { sliderTimer = setInterval(() => goToSlide(currentSlide + 1), 4500); };
+  const stopAuto = () => clearInterval(sliderTimer);
+
+  goToSlide(0); startAuto();
+  dots.forEach((d, i) => d.addEventListener('click', () => { stopAuto(); goToSlide(i); startAuto(); }));
+  document.querySelector('.slider-prev')?.addEventListener('click', () => { stopAuto(); goToSlide(currentSlide - 1); startAuto(); });
+  document.querySelector('.slider-next')?.addEventListener('click', () => { stopAuto(); goToSlide(currentSlide + 1); startAuto(); });
+
+  let startX = 0;
+  const sliderEl = document.querySelector('.testimonial-slider');
+  sliderEl?.addEventListener('touchstart', e => { startX = e.touches[0].clientX; }, { passive: true });
+  sliderEl?.addEventListener('touchend', e => {
+    const diff = startX - e.changedTouches[0].clientX;
+    if (Math.abs(diff) > 50) { stopAuto(); goToSlide(currentSlide + (diff > 0 ? 1 : -1)); startAuto(); }
+  });
+
+  /* ---- Roadmap Scroll Animation ---- */
+  const roadmapSteps = document.querySelectorAll('.roadmap-step');
+  const roadmapFill = document.querySelector('.roadmap-track-fill');
+  const roadmapContainer = document.querySelector('.roadmap-container');
+
+  const animateRoadmap = () => {
+    if (!roadmapContainer) return;
+    const containerTop = roadmapContainer.offsetTop;
+    const scrolled = window.scrollY + window.innerHeight * 0.65;
+    const progress = Math.max(0, Math.min(1, (scrolled - containerTop) / roadmapContainer.offsetHeight));
+    if (roadmapFill) roadmapFill.style.height = (progress * 100) + '%';
+    roadmapSteps.forEach((step, i) => {
+      const stepRect = step.getBoundingClientRect();
+      if (stepRect.top < window.innerHeight * 0.75) {
+        setTimeout(() => step.classList.add('active', 'visible'), i * 80);
+      }
+    });
+  };
+
+  /* ---- Hamburger Nav (FIXED) ---- */
+  const hamburgerBtn = document.getElementById('hamburger-btn');
+  const navMenu = document.getElementById('nav-menu');
+
+  hamburgerBtn?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const isOpen = navMenu.classList.contains('open');
+    hamburgerBtn.classList.toggle('open');
+    navMenu.classList.toggle('open');
+    hamburgerBtn.setAttribute('aria-expanded', String(!isOpen));
+    document.body.style.overflow = !isOpen ? 'hidden' : '';
+  });
+
+  // Close menu when nav link clicked
+  navLinks.forEach(link => {
+    link.addEventListener('click', () => {
+      hamburgerBtn?.classList.remove('open');
+      navMenu?.classList.remove('open');
+      hamburgerBtn?.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+    });
+  });
+
+  // Close menu when clicking outside
+  document.addEventListener('click', (e) => {
+    if (navMenu?.classList.contains('open') &&
+        !navMenu.contains(e.target) &&
+        !hamburgerBtn?.contains(e.target)) {
+      hamburgerBtn?.classList.remove('open');
+      navMenu.classList.remove('open');
+      hamburgerBtn?.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+    }
+  });
+
+  // Close on Escape key
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && navMenu?.classList.contains('open')) {
+      hamburgerBtn?.classList.remove('open');
+      navMenu.classList.remove('open');
+      hamburgerBtn?.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+    }
+  });
+
+  /* ---- Back to Top ---- */
+  const backTop = document.getElementById('back-top');
+  const toggleBackTop = () => {
+    if (window.scrollY > 400) backTop?.classList.add('show');
+    else backTop?.classList.remove('show');
+  };
+  backTop?.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+  /* ---- Enquiry Popup ---- */
+  const overlay = document.getElementById('enquiry-popup-overlay');
+  const openPopup = () => overlay?.classList.add('open');
+  const closePopup = () => overlay?.classList.remove('open');
+
+  document.getElementById('nav-enquiry-btn')?.addEventListener('click', (e) => { e.preventDefault(); openPopup(); });
+  document.getElementById('hero-enquiry-btn')?.addEventListener('click', openPopup);
+  document.getElementById('contact-enquiry-btn')?.addEventListener('click', openPopup);
+  document.querySelector('.popup-close')?.addEventListener('click', closePopup);
+  overlay?.addEventListener('click', e => { if (e.target === overlay) closePopup(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closePopup(); });
+
+  /* ---- Form Submission (Demo: shows toast) ---- */
+  const forms = document.querySelectorAll('.enquiry-form');
+  forms.forEach(form => {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const btn = form.querySelector('.form-submit-btn');
+      const originalHTML = btn.innerHTML;
+      btn.innerHTML = 'Sending…';
+      btn.disabled = true;
+      setTimeout(() => {
+        showToast('✅ Enquiry received! We\'ll contact you soon.', true);
+        form.reset();
+        closePopup();
+        btn.innerHTML = originalHTML;
+        btn.disabled = false;
+      }, 1000);
+    });
+  });
+
+  /* ---- WhatsApp Button ---- */
+  document.querySelectorAll('.btn-wa-popup').forEach(btn => {
+    btn.addEventListener('click', () => {
+      window.open('https://wa.me/919944699913?text=Hi%20Brand%20Maker%2C%20I%20am%20interested%20in%20your%20services!', '_blank');
+    });
+  });
+
+  /* ---- Toast ---- */
+  const toast = document.getElementById('toast');
+  const showToast = (msg, success = true) => {
+    if (!toast) return;
+    toast.textContent = msg;
+    toast.className = 'show' + (success ? '' : ' error-toast');
+    setTimeout(() => { toast.className = ''; }, 4000);
+  };
+
+  /* ---- Scroll Handler ---- */
+  const onScroll = () => {
+    updateProgress();
+    updateNavbar();
+    animateRoadmap();
+    toggleBackTop();
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  document.querySelectorAll('.process-header, .testimonials-header').forEach(el => {
+    el.style.textAlign = 'center';
+  });
+
+});
+</script>
+</body>
+</html>
